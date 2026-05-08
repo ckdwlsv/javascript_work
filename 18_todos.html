@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo List</title>
+</head>
+<body>
+  <button id="btn">할 일 불러오기</button>
+  <div id="list">이 곳에 할일이 들어와요</div>
+</body>
+<script>
+  document.getElementById("btn").addEventListener("click", function(){
+    fetch('https://jsonplaceholder.typicode.com/todos?_limit=5')
+    .then((response) => {
+      return response.json();
+    })
+    .then((data)=>{
+      const list = document.getElementById('list');
+      // 기존 내용 초기화
+      list.innerHTML = '';
+      data.forEach(todo => {
+        //div 태그 생성
+        const div = document.createElement('div')
+        div.textContent = `${todo.completed? '✔' : '🤍'} ${todo.titel}`
+        list.appendChild(div)
+      });
+      console.log(data)
+    })
+  })
+  /*
+  에이젝스
+  AJAX(Asynchronous JavaScript And XML)
+  2000초 XMLHttpRequest
+  2010대... jqueary.ajax()
+  현재... fetch() --- Text stringify() <-> Object - json()
+  ---     axios()
+  */
+</script>
+</html>
